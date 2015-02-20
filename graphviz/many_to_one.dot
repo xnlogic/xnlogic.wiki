@@ -1,0 +1,11 @@
+digraph { 
+	rankdir=LR;
+
+	sam[label="Sam"];
+	michelle[label="Michelle"];
+
+	eng[label="Faculty of Engineering"];
+
+	sam -> eng;
+	michelle -> eng;
+}

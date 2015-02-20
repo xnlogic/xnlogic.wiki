@@ -1,0 +1,13 @@
+digraph { 
+	rankdir=LR;
+
+	sam[label="Sam"];
+
+	loan1[label="War & Peace\nSince 12.1.2015"];
+	loan2[label="The Metamorphosis\nSince 11.1.2015"];
+	loan3[label="Advanced Calculus\nSince 15.12.2014"];
+
+	sam -> loan1;
+	sam -> loan2;
+	sam -> loan3;
+}

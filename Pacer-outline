@@ -1,0 +1,112 @@
+## Overview
+x-  implementations
+x-  plugins
+x-  getting help / community
+x  -    xn
+x  -    google group
+x  -    meetups
+- presentations and examples
+
+## Working with Graph Elements
+x-  Getting elements from the graph
+x-  Vertices
+x-  Edges and edge labels
+
+## Graph Traversals with Pacer Routes
+- Using Pacer to explore your data
+ -  tweaking options to make Pacer friendlier
+   -  columns, vertex_name, edge_name
+x- Routes are built from Steps
+x  -   Routes are immutable
+x  -   Building a route does nothing (if possible)
+x  -   Steps are constructions of pipes
+x- Difference between a route and a Ruby Array
+x  - still Enumerable
+x  - lazy
+x- Getting an element from a route
+x- Alternating between vertices and edges
+x- Jumping straight between vertices
+x- Paths
+x  - complete or incomplete paths
+  - path_tree
+- Filtering traversals
+x  - You are already filtering (edge labels, edge direction)
+x  - where statements
+x  - simple property filters
+x  - lookaheads
+x  - filtering with arbitrary code
+x  - filtering with collections or elements
+x  - Using `as` with `is` or `is_not` to mark and filter elements in flight.
+x  - Random filter
+x  - unique
+  - filtering with path data
+x  - negating filters
+- Transforming traversals
+  - map
+  - flat_map
+  - gather
+  - scatter
+  - join
+  - lookup_ids
+  - payload
+  - process
+  - reducer
+
+x- Indices
+x  - auto
+  - manual
+x- limit/offset or range
+x- Sections
+x  - limit within a section
+x  - Sorting within a section
+  - intersect_sections(section)
+  - difference_sections(section)
+  - left_difference_sections(section)
+  - right_difference_sections(section)
+
+x- Using loops to handle repeating structures
+x  - all
+x  - deepest
+x  - loop while
+x  - breadth_first
+x- Using branches
+x  - Handling inconsistent data
+x  - going n-ways from here
+x  - combining with filtering
+x  - merge
+x  - merge_exhaustive
+- Mapping to other types of data
+- Using routes of Strings, Numbers, Arrays, and Maps
+- Summarizing data
+  - count
+  - frequencies
+    - frequency_groups
+    - most_frequent
+  - reduce
+  - Grouping elements in traversals
+- Creating a subgraph
+- Exporting a traversal subgraph for visualization
+
+## Mutating a graph
+- transactions
+  - bulk jobs
+
+## Optimizing
+  Building custom Pipes
+  Parallel route execution
+
+## Using Parts from your XN model in Pacer
+- Applying a part to a Route
+- Using multiple parts at once
+- Using a part filters by that part
+  - route_conditions
+  - lookup
+- Using an XN model
+- Custom business logic within a Part.
+  - the Route module
+  - the Vertex module
+  - the Edge module
+- Using custom part modules independent of the XN API or DSL
+- Using Pacer Extensions together with XN Parts
+
+

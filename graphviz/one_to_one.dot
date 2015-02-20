@@ -1,0 +1,8 @@
+digraph { 
+	rankdir=LR;
+
+	sam[label="Sam"];
+	pr1[label="Balance: 0$"];
+
+	sam -> pr1;	
+}

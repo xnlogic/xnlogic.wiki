@@ -1,0 +1,17 @@
+digraph { 
+
+	rankdir=LR;
+
+	sam[label="Sam"]; 
+	johnny[label="Johnny"]; 
+	michelle[label="Michelle"]; 
+	
+	gt[label="Graph Theory"];
+	eco[label="Economics 101"];
+	lit[label="English Literature"];
+
+	sam -> {gt eco lit}
+	michelle -> gt
+	johnny -> {eco lit}
+
+}

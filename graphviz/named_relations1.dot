@@ -1,0 +1,13 @@
+digraph { 
+		sam[label="Sam"]; 
+		#johnny[label="Johnny"]; 
+		#michelle[label="Michelle"]; 
+
+		gt[label="Graph Theory"]
+		eco[label="Economics 101"]
+
+		sam -> gt [label="Enrolled in", color="orange", fontcolor="orange"]; 
+		sam -> eco [label="Completed", color="green", fontcolor="green"]; 
+		#johnny -> eco [label="Enrolled in", color="orange", fontcolor="orange"]; 
+		#michelle -> gt [label="Enrolled in", color="orange", fontcolor="orange"]; 
+	}
