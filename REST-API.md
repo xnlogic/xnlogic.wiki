@@ -91,7 +91,7 @@ DELETE '/model/person/first'
 ```
 Notice that you can only delete a model, not a part (makes sense ... you cannot delete a part of a vertex in a graph).
 
-## Updating Objcets
+## Updating Objects
 
 Updates are done by sending a JSON object (containing properties to update), using `PATCH` request.
 
