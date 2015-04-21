@@ -17,7 +17,7 @@ Before you dive into data modeling with xnlogic, you should have basic familiari
 
 ----
 
-_NOTE:_ We currently in the process of updating our documentation. Until we complete the process, you might find some of the old documentation (which might be slightly out of date) useful:
+_NOTE:_ We are currently in the process of updating our documentation. Until we complete the process, you might find some of the old documentation (which might be slightly out of date) useful:
  * [[DSL intro]]
  * [[Structuring an application]]
  * [[Part patterns]]
