@@ -13,8 +13,8 @@ module User
     from_many :User, to: :friends
 
     module Vertex
-        def fof()
-            self.friends.friends.uniq
+        def single_fof()
+            self.friends.friends
         end
     end
 
@@ -45,19 +45,19 @@ module User
     to_many :User, to: :friends
     from_many :User, to: :friends
 
-    # Expose fof to the API (for a route)
+    # Expose single_fof to the API (for a route)
     route_traversal :fof, return_parts: :User do
-        fof
+        single_fof
     end
 
     # Expose fof to the API (for a single vertex)
-    traversal :fof, return_parts: :User do
+    traversal :single_fof, return_parts: :User do
         fof
     end
 
     module Vertex
-        def fof()
-            self.friends.friends.uniq
+        def single_fof()
+            self.friends.friends
         end
     end
 
@@ -78,11 +78,13 @@ end
 ```
 When extending the functionality of a Route, we declare a `route_traversal`, instead of `traversal`.
 
-With the code above, we can now perform the `fof` query using the REST API:
+With the code above, we can now perform the `single_fof` or `fof` queries using the REST API:
 ```
 # Get the friends of friends of a single user
-GET is/user/first/to/fof
+GET is/user/first/traversal/single_fof
 # Get the friends of friends of a collection of users
 GET is/user/to/fof
+# Route traversals also work for single elements
+GET is/user/first/to/fof
 
 ```
