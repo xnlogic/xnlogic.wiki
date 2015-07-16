@@ -10,11 +10,7 @@
 
 _Tip:_ In the console, type `xn-` and hit tab to see all available command-line tools.
 
-**Note:** The server and IRB cannot run at the same time.    
-**TODO 1:** Does this constraint apply to all graph engines? Neo4j only? Specific Neo4j version? Specific Neo4j setup (e.g. Embedded vs. Server)?    
-**TODO 2:** `xn-console` and `xn-server` should check if the irb/server is already running, and print a user-friendly message, if it is.
-
-
+**Note:** When using Neo4j, the server and IRB cannot run at the same time (Neo4j doesn't allow multiple processes to use the same database)    
 
 ## Environment variables
 
