@@ -86,4 +86,5 @@ Your XN application contains a `script` folder with a number of useful scripts:
    * Start an interactive XN console.
    * This will command will start a new `api` container, and start the `datomic` container (in case it wasn't already started). 
    * The `xn-console` command is an alias to this script.   
-
+ * `version`
+   * Print the version of _your_ XN application (__TODO:__ Is this correct? Or is it the version of the framework?).
