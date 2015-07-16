@@ -43,7 +43,7 @@ You can now open your web browser (on the host machine) at one of the following 
 
 ----
 
-### Containers
+## Containers
 
 The different components of the XN framework run inside Docker containers.
 
@@ -72,4 +72,18 @@ You can do that from the VM.
    on api bundle update
    ```
    (running `bundle update` on the `api` container)
+
+
+## Scripts
+
+Your XN application contains a `script` folder with a number of useful scripts:
+
+ * `server`      
+   * Start/restart the API server.
+   * This command will start/restart all 5 containers.
+   * The `xn-server` command is an alias to this script.
+ * `console`     
+   * Start an interactive XN console.
+   * This will command will start a new `api` container, and start the `datomic` container (in case it wasn't already started). 
+   * The `xn-console` command is an alias to this script.   
 
