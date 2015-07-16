@@ -88,3 +88,7 @@ Your XN application contains a `script` folder with a number of useful scripts:
    * The `xn-console` command is an alias to this script.   
  * `version`
    * Print the version of _your_ XN application (__TODO:__ Is this correct? Or is it the version of the framework?).
+ * `build [CONTAINER-NAME]`
+   * Build the specified container.
+   * If the container is currently running, it will be stopped.
+   * If no container is specified, then all containers will be built.
