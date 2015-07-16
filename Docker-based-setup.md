@@ -32,10 +32,12 @@ YOUR_APP_datomicfree_1   /bin/sh -c /usr/share/dato ...   Up      4334/tcp, 4335
 YOUR_APP_dev_1           /bin/sh -c dockerize -temp ...   Up      0.0.0.0:443->443/tcp, 0.0.0.0:80->80/tcp
 ```
 
- > __TIP:__ Don't forget to `cd ~/YOUR_APP` before running `docker-compose`. 
+ > __TIP:__ Don't forget to `cd ~/YOUR_APP` before running `docker-compose` commands. 
+
 
 At this point, you can open your web browser (on the host machine) at one of the following address:
  * [http://192.168.168.168](http://192.168.168.168) - __TODO:__ What is this page?
  * [http://192.168.168.168/users](http://192.168.168.168/users) - User management web application. __TODO:__ Where are the email/pass configured?      
    If this is the first time you are running your application, you probably want to start here and create a new user.
+
 
