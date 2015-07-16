@@ -35,9 +35,41 @@ YOUR_APP_dev_1           /bin/sh -c dockerize -temp ...   Up      0.0.0.0:443->4
  > __TIP:__ Don't forget to `cd ~/YOUR_APP` before running `docker-compose` commands. 
 
 
-At this point, you can open your web browser (on the host machine) at one of the following address:
+You can now open your web browser (on the host machine) at one of the following addresses:
  * [http://192.168.168.168](http://192.168.168.168) - __TODO:__ What is this page?
  * [http://192.168.168.168/users](http://192.168.168.168/users) - User management web application. __TODO:__ Where are the email/pass configured?      
    If this is the first time you are running your application, you probably want to start here and create a new user.
 
+
+----
+
+### Containers
+
+The different components of the XN framework run inside Docker containers.
+
+| Name | Description |
+| ---- | ----------- |
+| `api`     | API server |
+| `datomic` | History Graph (Datomic) | 
+| `admin`   | XN application, responsible for authorization |
+| `auth`    | Ruby application, used for authentication |
+| `dev`     | __TODO:__ What exactly is in this container? |
+
+
+### Running commands inside a container
+
+In some cases, you may want to run a command inside one of the containers. 
+You can do that from the VM.
+
+ - Syntax
+
+   ```
+   on CONTAINER_NAME COMMAND
+   ```
+ - Example:
+
+   ```
+   on api bundle update
+   ```
+   (running `bundle update` on the `api` container)
 
