@@ -1,0 +1,43 @@
+### `xn-server`
+
+On the VM, start the server:
+
+```
+➜  ~  xn-server
+```
+
+You should see the following output (with `YOUR_APP` replaced by your application's name):
+
+```
+Recreating YOUR_APP_admin_1...
+Recreating YOUR_APP_datomicfree_1...
+Recreating YOUR_APP_api_1...
+Recreating YOUR_APP_auth_1...
+Recreating YOUR_APP_dev_1...
+Initiated server boot for dev
+
+Use the docker-compose tool from the ~/YOUR_APP directory to
+manage your running containers.
+
+Key commands:
+  docker-compose ps       - show running containers
+  docker-compose stop dev - shut down the dev server
+  docker-compose logs dev - show the dev log
+  docker-compose logs     - show all container logs
+
+       Name                      Command               State                    Ports
+-------------------------------------------------------------------------------------------------------
+YOUR_APP_admin_1         /bin/sh -c puma -b tcp://0 ...   Up      80/tcp
+YOUR_APP_api_1           /entrypoint.sh                   Up      8080/tcp
+YOUR_APP_auth_1          /app/script/entrypoint.sh        Up      80/tcp
+YOUR_APP_datomicfree_1   /bin/sh -c /usr/share/dato ...   Up      4334/tcp, 4335/tcp, 4336/tcp
+YOUR_APP_dev_1           /bin/sh -c dockerize -temp ...   Up      0.0.0.0:443->443/tcp, 0.0.0.0:80->80/tcp
+```
+
+__TIP:__ Don't forget to `cd ~/YOUR_APP` before running `docker-compose`. 
+
+At this point, you can open your web browser (on the host machine) at one of the following address:
+ * [http://192.168.168.168](http://192.168.168.168) - __TODO:__ What is this page?
+ * [http://192.168.168.168/users](http://192.168.168.168/users) - User management web application. __TODO:__ Where are the email/pass configured?      
+   If this is the first time you are running your application, you probably want to start here and create a new user.
+
