@@ -86,9 +86,14 @@ Your XN application contains a `script` folder with a number of useful scripts:
    * Start an interactive XN console.
    * This will command will start a new `api` container, and start the `datomic` container (in case it wasn't already started). 
    * The `xn-console` command is an alias to this script.   
+ * `bundle`
+   * Rebuild all dependencies for your application API application (both Ruby and Java dependencies).
+   * Useful for periodic minor updates.
+   * To rebuild dependencies from scratch, remove the `vendor/bundle` and `vendor/jars` directory, then run `script/build api` instead of this command.
  * `version`
-   * Print the version of _your_ XN application (__TODO:__ Is this correct? Or is it the version of the framework?).
+   * An internal tool used by scripts to get the version number from your application. You can update your version number in `lib/YOUR_APP/version.rb`
  * `build [CONTAINER-NAME]`
+   * See your docker-compose.yml file for container names. The default containers that can be built are api, nginx, and auth.
    * Build the specified container.
    * If the container is currently running, it will be stopped.
-   * If no container is specified, then all containers will be built.
+   * If no container is specified, then the api containers will be built.
