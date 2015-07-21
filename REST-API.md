@@ -152,3 +152,95 @@ And, we probably want to get a unique set of messages (i.e. no repetitions).
 ```
 GET /is/user/to/suggested_messages/unique
 ```
+
+
+## Getting Metadata
+
+Since your domain might be large and complex, it's important that its structure is easily discoverable.     
+The REST API provides this discoverability through two forms of inline metadata.
+
+### Simple autocomplete-style metadata
+
+If you perform a get request against an incomplete URL, the API will return the options you have available:
+
+```
+get /is/networked/rel              #=> list of all relationships from the networked type
+[ 'clones', 'external_records', 'import_records', 'cloned_from', 'cluster', 'systems', 'interfaces', 'physical_zone' ]
+
+get /is                            #=> list of all available parts
+...
+get /is/networked,asset/rel        #=> list of all relationships from the asset or networked types
+...
+```
+
+In addition to `/rel` and `/is`, any of the following request types will return a list of available options: `/model`, `/filters`, `/to`, `/traversal`, `/action`, `/job`, `/document`, `/report`.
+
+
+### Full metadata
+
+The full metadata request returns detailed information about the type or model the request resolves to. The response consists of a map of the following keys:
+
+```
+  doc:
+    A short description of the purpose of each part.
+
+  properties:
+    All properties with type, unit, part defined in, and label.
+
+  relationships:
+    All relationships with direction, cardinality, edge label, part defined in,
+    type of related data, name of reverse relationship from the other type back
+    to this, cloning rule, and validations.
+    
+  displays:
+    A list of calculated (display only) properties, with which part they are
+    defined in and documentation about them.
+
+  filters:
+    All available filters, with their available arguments, documentation, filter
+    type, and which part they are defined in
+
+  methods: 
+    All traversals, actions, jobs, documents and reports defined. Includes type,
+    result type, arguments, documentation, and part defined in.
+
+  models:
+    A list of other models that this combination of parts could describe.
+
+  parts: All parts this type has.
+
+  non_descriptive_parts:
+    Parts this type has whose presence does not give any information about what
+    this type is for.
+
+  descriptive_parts: Opposite of non-descriptive parts
+
+  sibling_parts:
+    Parts which this type does not have, but similar models do have.
+
+  categorical_parts:
+    Parts which don't have any properties. They are used for categorizing
+    records of this type.
+
+  category_parts:
+    The parts in this type mapped to which category they fall in.
+
+  create_access: Do you have create access?
+
+  delete_access: Do you have delete access?
+
+  update_access: Do you have update access?
+```
+
+#### Metadata for models
+
+```
+get /model/cloud_vm/metadata
+```
+
+#### Metadata for parts
+
+```
+get /is/networked/metadata
+get /is/asset,networked/metadata
+```
