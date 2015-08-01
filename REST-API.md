@@ -142,7 +142,7 @@ XN allows you to expose [custom traversal](DSL-intro#traversals) via the REST AP
 
 If the `User` part defines a `traversal` called `suggested_messages`, we could make the following API call.
 ```
-GET /is/user/first/to/suggested_messages
+GET /is/user/first/traversal/suggested_messages
 ```
 If the `User` part defines a `route_traversal` with the same name, we could get get all suggested messages (across all users) with the following API call.
 ```
