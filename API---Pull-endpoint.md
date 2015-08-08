@@ -56,9 +56,11 @@ The `{"tokens" : ["token_value", "created_at"]}` part tells the server that:
  * The `tokens` key will contains an array of tokens.       
  * Each token is a JSON object with two keys, `token_value` and `created_at`.
 
-Here is an example of the server's response:
+Ex:
 
 ```
+✗ xn --dev db01 post is/user/pull '["name", "email", {"tokens" : ["token_value", "created_at"]}]'
+
 [ 
   { 
     "name":   "Authenticator",
