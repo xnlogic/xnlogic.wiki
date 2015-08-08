@@ -59,7 +59,7 @@ The `{"tokens" : ["token_value", "created_at"]}` part tells the server that:
 Ex:
 
 ```
-✗ xn --dev db01 post is/user/pull '["name", "email", {"tokens" : ["token_value", "created_at"]}]'
+✗ xn  --dev db01  post  is/user/pull  '["name", "email", {"tokens" : ["token_value", "created_at"]}]'
 
 [ 
   { 
