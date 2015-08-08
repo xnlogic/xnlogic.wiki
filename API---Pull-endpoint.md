@@ -80,3 +80,82 @@ Ex:
   } 
 ]
 ```
+
+## Complex Reports
+
+The request body can contain deeply nested JSON objects, and describe very complex reports.      
+But, sometimes that isn't enough. For example, we might like to:
+
+ * Define reports recursively (with some depth limit).
+ * Get results in order.
+ * Specify limit and offset, to allow us to paginate the result.
+
+The XN pull API endpoint supports all of the above (and more).
+
+ * We support the grammar pattern define by [Datomic's pull API](http://docs.datomic.com/pull.html). 
+ * The XN command-line tool supports the `pull` command, which takes (either a JSON object or) a [Clojure](http://clojure.org/) expression.
+
+Examples:
+
+Using Clojure, instead of JSON:
+
+```
+➜✗ xn pull is/subnet/id/520 '[name network_address {ips [id name]}]'
+
+
+[ { 
+    name: 'DKC\'s Amazon VPC - Front-End IPs',
+    network_address: '10.0.0.0/17',
+    ips:
+     [ { id: 519, name: '10.0.0.1' },
+       { id: 524, name: '10.0.0.2' },
+       { id: 2493, name: '10.0.0.3' },
+       { id: 2494, name: '10.0.0.4' },
+       { id: 2497, name: '10.0.0.5' },
+       { id: 2498, name: '10.0.0.6' },
+       { id: 2501, name: '10.0.0.7' } ] } ]
+```
+
+
+Specifying the order of nested items (`ips` are ordered by `name`, in descending order).
+
+```
+➜✗ xn pull is/subnet/id/520 '[id name network_address [(desc ips name) [id name]]]'
+
+
+[ { id: 520,
+    name: 'DKC\'s Amazon VPC - Front-End IPs',
+    network_address: '10.0.0.0/17',
+    ips:
+     [ { id: 2501, name: '10.0.0.7' },
+       { id: 2498, name: '10.0.0.6' },
+       { id: 2497, name: '10.0.0.5' },
+       { id: 2494, name: '10.0.0.4' },
+       { id: 2493, name: '10.0.0.3' },
+       { id: 524, name: '10.0.0.2' },
+       { id: 519, name: '10.0.0.1' } ] } ]
+```
+
+
+Limit the number of nested items (at most 2 `ips` for each subnet).
+
+```
+➜✗ xn pull is/subnet/id/520 '[id name network_address [(desc (limit ips 2) name) [id name]]]'
+
+
+[ { id: 520,
+    name: 'DKC\'s Amazon VPC - Front-End IPs',
+    network_address: '10.0.0.0/17',
+    ips:
+     [ { id: 2501, name: '10.0.0.7' },
+       { id: 2498, name: '10.0.0.6' } ] } ]
+```
+
+
+Specifying limit and offset.
+
+```
+➜✗ xn pull is/subnet/id/520 '[id name network_address [(limit (desc ips name) 2 2) [id name]]]'
+```
+
+
