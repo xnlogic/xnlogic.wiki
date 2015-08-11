@@ -90,10 +90,9 @@ Your XN application contains a `script` folder with a number of useful scripts:
    * Rebuild all dependencies for your application API application (both Ruby and Java dependencies).
    * Useful for periodic minor updates.
    * To rebuild dependencies from scratch, remove the `vendor/bundle` and `vendor/jars` directory, then run `script/build api` instead of this command.
- * `script/version`
-   * An internal tool used by scripts to get the version number from your application. You can update your version number in `lib/YOUR_APP/version.rb`
  * `script/build [CONTAINER-NAME]`
    * See your docker-compose.yml file for container names. The default containers that can be built are api, nginx, and auth.
    * Build the specified container.
    * If the container is currently running, it will be stopped.
    * If no container is specified, then the api containers will be built.
+ * `script/cleanup [--data]`
