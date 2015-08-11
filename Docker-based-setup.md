@@ -19,7 +19,7 @@ manage your running containers.
 
 Key commands:
   docker-compose ps       - show running containers
-  docker-compose stop api - shut down the api server
+  docker-compose stop     - shut down the api server
   docker-compose logs api - show the api log
   docker-compose logs     - show all container logs
 
