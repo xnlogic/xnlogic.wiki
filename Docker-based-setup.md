@@ -53,7 +53,7 @@ The different components of the XN framework run inside Docker containers.
 | `datomic` | History Graph (Datomic) | 
 | `admin`   | XN application, responsible for authorization |
 | `auth`    | Ruby application, used for authentication |
-| `dev`     | __TODO:__ What exactly is in this container? |
+| `dev`     | Nginx proxy server used to tie applications together |
 
 
 ### Running commands inside a container
@@ -73,6 +73,9 @@ You can do that from the VM.
    ```
    (running `bundle update` on the `api` container)
 
+## Create a new dev client
+
+ * `xn -t admin create-db dev`
 
 ## Scripts
 
