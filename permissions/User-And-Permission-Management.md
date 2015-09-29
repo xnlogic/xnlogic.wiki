@@ -1,4 +1,4 @@
-XN leverages on its rich [data modeling](Data-Modeling) capabilities to create a flexible user & permission management system.
+XN leverages its rich [data modeling](Data-Modeling) capabilities to create a flexible user & permission management system.
 
  * Allows you to define groups and users.
  * Granular control over access permissions - Different permissions are granted to users/groups, by part.
