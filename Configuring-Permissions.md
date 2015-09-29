@@ -1,16 +1,29 @@
-## Role Based Permission
+XN allows you to define two types of permissions:
 
-Role based permission in XN works as follows:
+ 1. [Role-based permissions](#role-based-permission)
+    * Define role groups and associate them with parts to indicate access permissions.
+    * Users are associated with role groups and inherit their permissions.
+    * The permission is set at the type-level.        
+      That is, users of _role X_ have permissions to elements with _part Y_.
+ 2. [Record-level permissions](#record-level-permissions)
+    * Results (i.e. routes) are passed through a custom filter method.
+    * The permission is set at the record-level.
+      That is, we filter an element based on its properties and relations.
 
- 1. Define part groups
-    - A part group is just a set of XN parts 
-    - Groups have meaningful names (meaningful in your domain)
- 2. Define role groups
-    - Formally, a role group maps a `<role-group-name, permission-type>` pair to a set of parts.      
-      The mapping indicates that `role-group-name` has `permission-type` to the set of parts
 
-To make sense of it, let's start with a simple hypothetical example.      
-Role-based permissions are defined in `APP-HOME/lib/APP-NAME/permissions.rb`.
+
+## Role-Based Permission
+
+Role-based permissions in XN work as follows:
+
+ 1. Define part groups - Sets of parts with a meaningful names.
+ 2. Define role groups - Sets of meaningful role names
+ 3. Associate role groups with part groups           
+    Define which permissions (create/read/update/delete/action) a role group has to which part groups.
+
+The various groups and the association between them are all defined in `APP-HOME/lib/APP-NAME/permissions.rb`.        
+
+These concepts can best be explained using a simple hypothetical example ...
 
 #### Step 1 - Define Part Groups
 
@@ -107,11 +120,59 @@ end
 ```
 
 
-#### Tips for role based permission
+#### Tips for role-based permission
 
  * Permissions are additive - A user can be associated with multiple role groups.
    * The user inherits all permissions of all groups.
    * If you run into many cases where a user needs only a subset of a certain role group, it is a sign that this role group should be broken into multiple, more granular role groups.
  * Groups can inherit permissions from one another.
   
-   
+
+## Record-Level Permissions
+
+Role-based permissions are very flexible, but they don't cover all scenarios.          
+For example: An author should _not_ have `:update_access` to another author's articles.
+
+Record-level permissions give you much more granular control - They allow you to define permissions based on an actual record (i.e. graph vertex), not just based on its type.
+
+Continuing our hypothetical example, let's see how we would ensure that authors can only update their own articles.
+
+
+```ruby
+# ...
+module FullArticle
+    # ...
+
+    api_security_routes :only_my_articles
+
+    # ...
+
+    module Route
+
+      def only_my_articles(context)
+        if context.method == :update or context.method == :delete
+            self.lookahead {|article| article.author.is(context.current_user) }
+        else
+            self
+        end
+      end
+
+    # ...
+```
+
+Let's break it down:
+
+ * We are defining the record-level permissions for the `FullArticle` part.        
+   All code changes are in the part definition.
+ * `api_security_routes :only_my_articles` indicates that we want to apply record-level permission to results containing `FullArticle` parts.
+   * We will filter results using a method called `only_my_articles`.
+   * The API will call `only_my_articles` on a route, before returning it to the user.
+ * `only_my_articles` is a route-extension method (i.e. defined in the `Route` module).
+   * Takes one argument, a context object
+   * `self` is a route (of `FullArticle` items)
+   * Returns a route (of `FullArticle` items)
+ * If you look into the `only_my_articles` method, you can see that:
+   * It uses `context.method`, since we are interested in filtering only `:update` and `:delete` requests.
+   * We then filter each article using a lookahead:        
+     * Follow the `author` relationship (for the sake of this example, let's assume it exists)
+     * Keep only those articles whose author is `context.current_user`.
